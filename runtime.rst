@@ -1492,6 +1492,7 @@ An object containing information about the script context that sent a message or
       :refid: runtime-message-sender-window-id
       :refname: windowId
       :type: (integer, optional)
+      :annotation: -- [Added in TB 160]
 
       The window ID of the document that opened the connection.
 
