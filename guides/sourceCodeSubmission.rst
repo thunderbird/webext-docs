@@ -48,7 +48,6 @@ of the archive is the usual place to document this:
 
    ## Build environment
 
-   - OS: Ubuntu 24.04
    - Node.js: 20.11.0
    - npm: 10.2.4
 
@@ -59,22 +58,31 @@ of the archive is the usual place to document this:
 
 Alongside the ``README``, include:
 
-- **Open-source, local tooling.** Every tool referenced by the build
-  instructions can be installed and run locally. A build step that depends on
-  a web-based service cannot be inspected or reproduced, so it cannot be
-  accepted.
+- **Only npm modules.** The build may use Node.js, the package manager (npm
+  or pnpm), and the packages pinned by the lockfile, and nothing else. Every
+  tool the build needs, including compilers and bundlers, must be an npm
+  module declared in ``package.json``. The build must not download anything
+  from outside npm (no ``curl`` or ``wget``, no git clones, no CDN URLs, no
+  install scripts that fetch binaries), and it must not run tools installed
+  on your own machine, such as ``bash`` scripts, ``python`` or ``make``. A
+  build step that depends on a web-based service also cannot be inspected or
+  reproduced, so it cannot be accepted.
 - **A lockfile.** ``package-lock.json`` or ``npm-shrinkwrap.json`` for npm,
   ``pnpm-lock.yaml`` for pnpm. A version range in ``package.json``, such as
   ``^1.2.3``, can resolve to a different release by the time the review team
   rebuilds your add-on, and the lockfile is what pins it down. The review
   team reproduces the install with ``npm ci`` or
   ``pnpm install --frozen-lockfile``.
-- **A build script**, if you have one, so the commands documented in the
-  ``README`` do not have to be run by hand.
+- **Unpatched dependencies.** Dependencies must reach the build exactly as
+  they were published. Do not patch them: no patch files (for example from
+  ``patch-package``, or the ``patchedDependencies`` setting of pnpm), and no
+  step that edits files inside ``node_modules`` or a vendored copy of a
+  library, whether before, during or after the install.
+- **An npm build script.** Define the build as a script in ``package.json``
+  (for example ``npm run build``) that runs npm modules or Node.js code. Do
+  not use a shell script file for this.
 - **No generated files.** Leave ``node_modules`` and your build output out of
-  the archive. The review team recreates them from the lockfile, and shipping
-  your own copies makes every regenerated file look like a change, which
-  only causes confusion.
+  the archive. The review team recreates them from the lockfile.
 
 Keep the archive minimal
 ~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -98,13 +106,16 @@ not published at all, has to be included in the archive directly.
 Before you submit
 ~~~~~~~~~~~~~~~~~~
 
-- The build tools are open-source and run locally, with no step depending on
-  a web-based service.
-- The ``README`` names the operating system and the exact tool versions used,
-  with links to obtain them, plus the full command sequence to reproduce the
-  build.
+- The build uses only Node.js, npm or pnpm, and npm modules pinned by the
+  lockfile. Nothing is downloaded from anywhere else, no step depends on a
+  web-based service, and no tools installed on your own machine, such as
+  ``bash``, ``python`` or ``make``, are run.
+- The ``README`` names the exact Node.js and package manager versions used,
+  plus the full command sequence to reproduce the build.
 - The lockfile is included and matches the dependency versions you actually
   built with.
+- No dependency is patched: there are no patch files, and no build step edits
+  the files of a dependency.
 - ``node_modules`` and the build output are left out of the archive.
 - Only widely used, publicly published libraries are declared as
   dependencies and pulled in via npm. Anything else, such as a private or
