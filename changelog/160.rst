@@ -1,0 +1,26 @@
+.. role:: permission
+
+.. role:: value
+
+.. role:: code
+
+.. role:: small
+
+=============================
+Changelog for Thunderbird 160
+=============================
+
+The following WebExtension API changes were introduced in Thunderbird 160.
+
+
+runtime
+-------
+
+.. raw:: html
+
+   <div class="changelog-api-header">
+     <span class="changelog-api-label">api</span>
+     <a href="../runtime.html">runtime</a>
+   </div>
+
+- :small:`type` :ref:`MessageSender.windowId <runtime.^message^sender.window^id>` — The window ID of the document that opened the connection.
