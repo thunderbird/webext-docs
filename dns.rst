@@ -5,6 +5,7 @@
   * `Permissions`_
   * `Functions`_
   * `Types`_
+  * `Settings`_
 
   .. include:: /_includes/developer-resources.rst
 
@@ -149,6 +150,88 @@ An object encapsulating a DNS Record.
 
       The canonical hostname for this record.  this value is empty if the record was not fetched with the 'canonical_name' flag.
 
+.. _dns.^do^h^config:
+
+DoHConfig
+---------
+
+.. api-section-annotation-hack:: 
+
+An object which describes DNS over HTTPS settings. Properties that are not specified are reset to their default value.
+
+.. api-header::
+   :label: object
+
+   .. _dns.^do^h^config.bootstrap^address:
+
+   .. api-member::
+      :name: [``bootstrapAddress``]
+      :refid: dns-do-h-config-bootstrap-address
+      :refname: bootstrapAddress
+      :type: (string, optional)
+
+      An IPv4 or IPv6 address of the DoH server, used instead of resolving the hostname of :code:`url` with the native resolver. Only allowed in :code:`doh-first` and :code:`doh-only` modes.
+
+   .. _dns.^do^h^config.excluded^domains:
+
+   .. api-member::
+      :name: [``excludedDomains``]
+      :refid: dns-do-h-config-excluded-domains
+      :refname: excludedDomains
+      :type: (array of string, optional)
+
+      Domains, including their subdomains, that are always resolved with the native resolver.
+
+   .. _dns.^do^h^config.mode:
+
+   .. api-member::
+      :name: [``mode``]
+      :refid: dns-do-h-config-mode
+      :refname: mode
+      :type: (`string`, optional)
+
+      The DNS resolution mode. :code:`default` lets Thunderbird decide, :code:`off` disables DoH, :code:`doh-first` uses DoH and falls back to the native resolver if DoH fails, :code:`doh-only` only uses DoH.
+
+      Supported values:
+
+      .. _dns.^do^h^config.mode.default:
+
+      .. api-member::
+         :name: :value:`default`
+         :refid: dns-do-h-config-mode-default
+         :refname: default
+
+      .. _dns.^do^h^config.mode.doh-first:
+
+      .. api-member::
+         :name: :value:`doh-first`
+         :refid: dns-do-h-config-mode-doh-first
+         :refname: doh-first
+
+      .. _dns.^do^h^config.mode.doh-only:
+
+      .. api-member::
+         :name: :value:`doh-only`
+         :refid: dns-do-h-config-mode-doh-only
+         :refname: doh-only
+
+      .. _dns.^do^h^config.mode.off:
+
+      .. api-member::
+         :name: :value:`off`
+         :refid: dns-do-h-config-mode-off
+         :refname: off
+
+   .. _dns.^do^h^config.url:
+
+   .. api-member::
+      :name: [``url``]
+      :refid: dns-do-h-config-url
+      :refname: url
+      :type: (string, optional)
+
+      The https URL of the DoH server. An empty string means the Thunderbird default DoH server. Only allowed in :code:`doh-first` and :code:`doh-only` modes.
+
 .. _dns.^resolve^flags:
 
 ResolveFlags
@@ -204,3 +287,29 @@ ResolveFlags
          .. api-member::
             :name: :value:`speculate`
             :refname: speculate
+
+.. rst-class:: api-main-section
+
+Settings
+========
+
+.. toctree::
+  :hidden:
+
+  dohSettings <dns.dohSettings>
+
+.. raw:: html
+
+   <section class="setting-prop-header-section write">
+   <div class="setting-prop-header">
+     <span class="setting-prop-label">write</span>
+     <a href="dns.dohSettings.html">dohSettings</a>
+   </div>
+
+.. api-section-annotation-hack:: 
+
+Configures DNS over HTTPS (DoH). This setting's value is an object of type :ref:`dns.^do^h^config`. Setting it requires the "proxy" permission and private browsing access.
+
+.. raw:: html
+
+   </section>
