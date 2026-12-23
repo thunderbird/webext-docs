@@ -189,7 +189,7 @@ getSiteAssociation(details)
 
 .. api-section-annotation-hack:: 
 
-Retrieves the association of a site, or null if the site is not associated with any container.
+Retrieves the association a site loads with: its own association, else the one of the closest parent domain that includes its subdomains. Resolves to null if the site is not associated with any container. Containers forced by enterprise policies are not taken into account.
 
 .. api-header::
    :label: Parameters
@@ -224,7 +224,7 @@ Retrieves the association of a site, or null if the site is not associated with 
       :refname: _returns
       :type: :ref:`contextual^identities.^site^association`
 
-      The association of the site, null if the site is not associated with any container.
+      The association the site loads with, null if the site is not associated with any container. Its :code:`site` is the host of the matching association, which may be a parent domain of the requested one.
 
    .. _Promise: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise
 
@@ -409,6 +409,16 @@ Retrieves the list of site-to-container associations.
 
          If provided, only associations for this container are returned.
 
+      .. _contextual^identities.query^site^associations.details.site:
+
+      .. api-member::
+         :name: [``site``]
+         :refid: contextual-identities-query-site-associations-details-site
+         :refname: site
+         :type: (string, optional)
+
+         If provided, only the association of this exact host is returned. Associations of its parent domains are not returned, even when they include subdomains.
+
 .. api-header::
    :label: Return type (`Promise`_)
 
@@ -554,7 +564,17 @@ Associates a site with a container. Top-level navigations to that site will load
          :refname: site
          :type: (string)
 
-         The host to associate with the container (matched as an exact host).
+         The host to associate with the container.
+
+      .. _contextual^identities.set^site^association.details.include^subdomains:
+
+      .. api-member::
+         :name: [``includeSubdomains``]
+         :refid: contextual-identities-set-site-association-details-include-subdomains
+         :refname: includeSubdomains
+         :type: (boolean, optional)
+
+         Whether the association also covers every subdomain of the host. When omitted, an existing association keeps its value and a new one covers the host only. An IP address cannot include subdomains.
 
 .. api-header::
    :label: Required permissions
@@ -801,6 +821,16 @@ Fired when a site-to-container association is added, changed, or removed.
 
          The cookie store ID of the now-associated container, or omitted if the association was removed.
 
+      .. _contextual^identities.on^site^association^changed.change^info.include^subdomains:
+
+      .. api-member::
+         :name: [``includeSubdomains``]
+         :refid: contextual-identities-on-site-association-changed-change-info-include-subdomains
+         :refname: includeSubdomains
+         :type: (boolean, optional)
+
+         Whether the association now covers the subdomains of the host, or omitted if the association was removed.
+
 .. api-header::
    :label: Required permissions
 
@@ -953,6 +983,16 @@ Represents the association between a site and a contextual identity.
       :type: (string)
 
       The cookie store ID of the contextual identity the host is associated with.
+
+   .. _contextual^identities.^site^association.include^subdomains:
+
+   .. api-member::
+      :name: ``includeSubdomains``
+      :refid: contextual-identities-site-association-include-subdomains
+      :refname: includeSubdomains
+      :type: (boolean)
+
+      Whether the association also covers every subdomain of the host.
 
    .. _contextual^identities.^site^association.site:
 

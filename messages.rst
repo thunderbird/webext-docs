@@ -1445,7 +1445,11 @@ saveMessage(details, [options])
 
 .. api-section-annotation-hack:: -- [Added in TB 153]
 
-Saves a message programmatically as a draft or as a template in the background without user interaction. The save mode defaults to <value>draft</value>. The returned Promise fulfills once the message has been successfully saved. Throws when there has been an error while saving the message.\\n**Note:** If no <value>deliveryFormat</value> is specified, the message is saved as plain text when the body contains no HTML formatting.
+Saves a message programmatically as a draft or as a template in the background without user interaction. The save mode defaults to :value:`draft`. The returned Promise fulfills once the message has been successfully saved. Throws when there has been an error while saving the message.
+
+.. note::
+
+   If no :value:`deliveryFormat` is specified, the message is saved as plain text when the body contains no HTML formatting.
 
 .. api-header::
    :label: Parameters
@@ -1551,7 +1555,15 @@ sendMessage(details, [options])
 
 .. api-section-annotation-hack:: -- [Added in TB 153]
 
-Sends a message programmatically in the background without user interaction. If the send mode is not specified or set to <value>default</value>, the message will be sent directly if the user is online and placed in the user's outbox otherwise. The returned Promise fulfills once the message has been successfully sent or placed in the user's outbox. Throws when there has been an error while sending the message to the outgoing mail server.\\n**Note:** If no <value>deliveryFormat</value> is specified, the message is sent as plain text when the body contains no HTML formatting.\\n**Note:** It is possible to pass in a :ref:`compose.^compose^details` object as the <value>details</value> parameter, and it will be interpreted as a :ref:`messages.^new^message^details` object.
+Sends a message programmatically in the background without user interaction. If the send mode is not specified or set to :value:`default`, the message will be sent directly if the user is online and placed in the user's outbox otherwise. The returned Promise fulfills once the message has been successfully sent or placed in the user's outbox. Throws when there has been an error while sending the message to the outgoing mail server.
+
+.. note::
+
+   If no :value:`deliveryFormat` is specified, the message is sent as plain text when the body contains no HTML formatting.
+
+.. note::
+
+   It is possible to pass in a :ref:`compose.^compose^details` object as the :value:`details` parameter, and it will be interpreted as a :ref:`messages.^new^message^details` object.
 
 .. api-header::
    :label: Parameters
@@ -2752,7 +2764,11 @@ Details of a message to be sent.
       :refname: attachments
       :type: (array of :ref:`compose.^file^attachment` or :ref:`compose.^compose^attachment`, optional)
 
-      Attachments to add to the message. **Note:** :ref:`compose.^compose^attachments` are included as real file attachments, not as cloudFile links.
+      Attachments to add to the message.
+
+      .. note::
+
+         :ref:`compose.^compose^attachment` objects are included as real file attachments, not as cloudFile links.
 
    .. _messages.^new^message^details.attach^v^card:
 
@@ -2822,7 +2838,11 @@ Details of a message to be sent.
       :refname: deliveryFormat
       :type: (`string`, optional)
 
-      Defines the mime format of the sent message. Defaults to <value>auto</value>, which prefers to send plain text messages, if the specified body does not include any formatting.\\n**Note**: If a plain text body and an HTML body is included in the message, the plain text body is always derived from the included HTML body. It is not possible to specify two independent values via <value>body</value> and <value>plainTextBody</value>.
+      Defines the mime format of the sent message. Defaults to :value:`auto`, which prefers to send plain text messages, if the specified body does not include any formatting.
+
+      .. note::
+
+         If a plain text body and an HTML body is included in the message, the plain text body is always derived from the included HTML body. It is not possible to specify two independent values via :value:`body` and :value:`plainTextBody`.
 
       Supported values:
 
@@ -2900,7 +2920,7 @@ Details of a message to be sent.
       :refname: isPlainText
       :type: (boolean, optional)
 
-      Whether the message should be sent as plain text or as HTML. Prefers a specified <value>plainTextBody</value> over a specified <value>body</value>.
+      Whether the message should be sent as plain text or as HTML. Prefers a specified :value:`plainTextBody` over a specified :value:`body`.
 
    .. _messages.^new^message^details.newsgroups:
 
@@ -2930,7 +2950,7 @@ Details of a message to be sent.
       :refname: plainTextBody
       :type: (string, optional)
 
-      The content for a plain text message. A specified <value>body</value> will be preferred, except when <value>isPlainText</value> is specified as well.
+      The content for a plain text message. A specified :value:`body` will be preferred, except when :value:`isPlainText` is specified as well.
 
    .. _messages.^new^message^details.priority:
 
