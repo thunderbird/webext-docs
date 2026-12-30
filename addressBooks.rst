@@ -553,3 +553,15 @@ Indicates the type of a Node.
             :refname: mailingList
 
             A mailing list node.
+
+.. _address^books.^v^card^string:
+
+VCardString
+-----------
+
+.. api-section-annotation-hack:: -- [Added in TB 164]
+
+A vCard in its text format (:code:`BEGIN:VCARD` to :code:`END:VCARD`). Further information can be found in :doc:`guides/vcard`.
+
+.. api-header::
+   :label: string

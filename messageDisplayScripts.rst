@@ -24,25 +24,14 @@ messageDisplayScripts API
 Manifest file properties
 ========================
 
-.. _message^display^scripts.compose_scripts:
-
-.. api-member::
-   :name: [``compose_scripts``]
-   :refid: message-display-scripts-compose-scripts
-   :refname: compose_scripts
-   :type: (array of :ref:`compose^scripts.^compose^script`, optional)
-   :annotation: -- [Added in TB 151]
-
-   Scripts and CSS to inject into compose windows.
-
 .. _message^display^scripts.message_display_scripts:
 
 .. api-member::
    :name: [``message_display_scripts``]
    :refid: message-display-scripts-message-display-scripts
    :refname: message_display_scripts
-   :type: (array of :ref:`compose^scripts.^message^display^script`, optional)
-   :annotation: -- [Added in TB 151]
+   :type: (array of :ref:`message^display^scripts.^message^display^script`, optional)
+   :annotation: -- [Added in TB 164]
 
    Scripts and CSS to inject into message display pages.
 
@@ -50,42 +39,6 @@ Manifest file properties
 
 Types
 =====
-
-.. _message^display^scripts.^compose^script:
-
-ComposeScript
--------------
-
-.. api-section-annotation-hack:: -- [Added in TB 151]
-
-A script and/or CSS to inject into compose windows via the manifest.
-
-.. note::
-
-   The :value:`run_at` option is not supported for compose scripts, because the compose editor does not load content in the same way as a regular web page.
-
-.. api-header::
-   :label: object
-
-   .. _message^display^scripts.^compose^script.css:
-
-   .. api-member::
-      :name: [``css``]
-      :refid: message-display-scripts-compose-script-css
-      :refname: css
-      :type: (array of :ref:`message^display^scripts.^extension^u^r^l`, optional)
-
-      The list of CSS files to inject.
-
-   .. _message^display^scripts.^compose^script.js:
-
-   .. api-member::
-      :name: [``js``]
-      :refid: message-display-scripts-compose-script-js
-      :refname: js
-      :type: (array of :ref:`message^display^scripts.^extension^u^r^l`, optional)
-
-      The list of JavaScript files to inject.
 
 .. _message^display^scripts.^extension^u^r^l:
 
@@ -104,7 +57,7 @@ A path relative to the root of the extension.
 MessageDisplayScript
 --------------------
 
-.. api-section-annotation-hack:: -- [Added in TB 151]
+.. api-section-annotation-hack:: -- [Added in TB 164]
 
 A script and/or CSS to inject into message display pages via the manifest.
 

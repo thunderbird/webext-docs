@@ -31,20 +31,9 @@ Manifest file properties
    :refid: compose-scripts-compose-scripts
    :refname: compose_scripts
    :type: (array of :ref:`compose^scripts.^compose^script`, optional)
-   :annotation: -- [Added in TB 151]
+   :annotation: -- [Added in TB 164]
 
    Scripts and CSS to inject into compose windows.
-
-.. _compose^scripts.message_display_scripts:
-
-.. api-member::
-   :name: [``message_display_scripts``]
-   :refid: compose-scripts-message-display-scripts
-   :refname: message_display_scripts
-   :type: (array of :ref:`compose^scripts.^message^display^script`, optional)
-   :annotation: -- [Added in TB 151]
-
-   Scripts and CSS to inject into message display pages.
 
 .. rst-class:: api-main-section
 
@@ -56,7 +45,7 @@ Types
 ComposeScript
 -------------
 
-.. api-section-annotation-hack:: -- [Added in TB 151]
+.. api-section-annotation-hack:: -- [Added in TB 164]
 
 A script and/or CSS to inject into compose windows via the manifest.
 
@@ -98,68 +87,3 @@ A path relative to the root of the extension.
 
 .. api-header::
    :label: string
-
-.. _compose^scripts.^message^display^script:
-
-MessageDisplayScript
---------------------
-
-.. api-section-annotation-hack:: -- [Added in TB 151]
-
-A script and/or CSS to inject into message display pages via the manifest.
-
-.. api-header::
-   :label: object
-
-   .. _compose^scripts.^message^display^script.css:
-
-   .. api-member::
-      :name: [``css``]
-      :refid: compose-scripts-message-display-script-css
-      :refname: css
-      :type: (array of :ref:`compose^scripts.^extension^u^r^l`, optional)
-
-      The list of CSS files to inject.
-
-   .. _compose^scripts.^message^display^script.js:
-
-   .. api-member::
-      :name: [``js``]
-      :refid: compose-scripts-message-display-script-js
-      :refname: js
-      :type: (array of :ref:`compose^scripts.^extension^u^r^l`, optional)
-
-      The list of JavaScript files to inject.
-
-   .. _compose^scripts.^message^display^script.run_at:
-
-   .. api-member::
-      :name: [``run_at``]
-      :refid: compose-scripts-message-display-script-run-at
-      :refname: run_at
-      :type: (`string`, optional)
-
-      Determines when the files specified in css and js are injected. The states directly correspond to :code:`Document.readyState`: :value:`loading`, :value:`interactive` and :value:`complete`.
-
-      Supported values:
-
-      .. _compose^scripts.^message^display^script.run_at.document_end:
-
-      .. api-member::
-         :name: :value:`document_end`
-         :refid: compose-scripts-message-display-script-run-at-document-end
-         :refname: document_end
-
-      .. _compose^scripts.^message^display^script.run_at.document_idle:
-
-      .. api-member::
-         :name: :value:`document_idle`
-         :refid: compose-scripts-message-display-script-run-at-document-idle
-         :refname: document_idle
-
-      .. _compose^scripts.^message^display^script.run_at.document_start:
-
-      .. api-member::
-         :name: :value:`document_start`
-         :refid: compose-scripts-message-display-script-run-at-document-start
-         :refname: document_start

@@ -93,6 +93,9 @@
   :maxdepth: 1
   :caption: Changelog
 
+  Thunderbird 164 <changelog/164>
+
+
   Thunderbird 160 <changelog/160>
 
 

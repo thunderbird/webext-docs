@@ -409,6 +409,11 @@ Gets the content of a :ref:`compose.^compose^attachment` as a `File <https://dev
 
    .. _Promise: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise
 
+.. api-header::
+   :label: Required permissions
+
+   - :permission:`compose`
+
 .. _compose.get^compose^details:
 
 getComposeDetails(tabId)

@@ -74,8 +74,8 @@ Functions
 
 .. _messages.tags.create:
 
-create([key], tag, color, [callback])
--------------------------------------
+create([key], tag, color)
+-------------------------
 
 .. api-section-annotation-hack:: -- [Added in TB 121]
 
@@ -114,14 +114,18 @@ Creates a new message tag and returns the associated key. Tagging a message will
 
       Tag color in hex format (i.e.: :value:`#000080` for navy blue).
 
-   .. _messages.tags.create.callback:
+.. api-header::
+   :label: Return type (`Promise`_)
+
+   .. _messages.tags.create.returns:
 
    .. api-member::
-      :name: [``callback``]
-      :refid: messages-tags-create-callback
-      :refname: callback
-      :type: (function, optional)
+      :refid: messages-tags-create-returns
+      :refname: _returns
+      :type: string
       :annotation: -- [Added in TB 136]
+
+   .. _Promise: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise
 
 .. api-header::
    :label: Required permissions

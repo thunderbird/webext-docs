@@ -1114,7 +1114,11 @@ MenuIconPath
 
 .. api-section-annotation-hack:: -- [Added in TB 122]
 
-The path for a menu icon may be a relative path to an icon file, a :value:`moz-extension:` URL, an image :value:`data:` URL, a :value:`blob:` URL, or a remote :value:`http(s):` URL.
+The path for a menu icon may be a relative path to an icon file, a :value:`moz-extension:` URL, an image :value:`data:` URL, a :value:`blob:` URL, or a remote :value:`http(s):` URL. Remote icons are loaded asynchronously, without requiring host permissions, and are shown once available. If loading fails, the icon is not shown.
+
+.. note::
+
+   Support for :value:`data:` and :value:`blob:` URLs was added in Thunderbird 122, but they were not working correctly until Thunderbird 164.
 
 .. api-header::
    :label: string

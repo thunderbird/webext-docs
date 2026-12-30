@@ -441,10 +441,23 @@ The most simple way to get the content of an attachment is to use the `text() <h
 
 .. code-block:: JavaScript
 
-   let attachments = await browser.messages.listAttachments(messageId);
-   for (let att of attachments) {
-     let file = await browser.messages.getAttachmentFile(messageId, att.partName);
-     let content = await file.text();
+   /**
+    * @manifest_version 3
+    */
+   async function readTextAttachments(messageId) {
+     const attachments = await messenger.messages.listAttachments(messageId);
+     const texts = [];
+     for (const attachment of attachments) {
+       // Only text attachments can be read as a string.
+       if (attachment.contentType.startsWith("text/")) {
+         const file = await messenger.messages.getAttachmentFile(
+           messageId,
+           attachment.partName
+         );
+         texts.push({ name: attachment.name, text: await file.text() });
+       }
+     }
+     return texts;
    }
 
 .. api-header::
@@ -672,18 +685,21 @@ Returns the raw content of a message. Throws if the message could not be read, f
          .. code-block:: JavaScript
 
             /**
-             * Decodes a binary string using the given encoding format and returns a
-             * JavaScript string. Produces mangled output if used with anything but a binary
-             * input string.
+             * @manifest_version 3
              */
             function decodeBinaryString(binaryString, inputEncoding = "utf-8") {
               const buffer = new Uint8Array(binaryString.length);
               for (let i = 0; i < binaryString.length; i++) {
+                // Each character of a binary string represents one byte.
                 buffer[i] = binaryString.charCodeAt(i) & 0xff;
               }
               const decoder = new TextDecoder(inputEncoding);
               return decoder.decode(buffer);
             }
+
+         .. note::
+
+            The function decodes a binary string using the given encoding format and returns a JavaScript string. It produces mangled output if used with anything but a binary input string.
 
          See MDN for `supported input encodings <https://developer.mozilla.org/en-US/docs/Web/API/Encoding_API/Encodings>`__.
 

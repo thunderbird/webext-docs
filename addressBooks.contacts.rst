@@ -86,7 +86,7 @@ Adds a new contact to the address book with the id :value:`parentId`.
       :name: ``vCard``
       :refid: address-books-contacts-create-v-card
       :refname: vCard
-      :type: (string)
+      :type: (:ref:`address^books.^v^card^string`)
 
       The vCard for the new contact. If it includes an (optional) id and an existing contact has this id already, an exception is thrown.
 
@@ -342,7 +342,7 @@ Updates a contact.
       :name: ``vCard``
       :refid: address-books-contacts-update-v-card
       :refname: vCard
-      :type: (string)
+      :type: (:ref:`address^books.^v^card^string`)
 
       The updated vCard for the contact.
 
@@ -513,7 +513,7 @@ Fired when a contact is changed.
       :name: ``oldVCard``
       :refid: address-books-contacts-on-updated-old-v-card
       :refname: oldVCard
-      :type: (string)
+      :type: (:ref:`address^books.^v^card^string`)
 
 .. api-header::
    :label: Required permissions
@@ -563,7 +563,7 @@ A node representing a contact in an address book.
       :name: ``vCard``
       :refid: address-books-contacts-contact-node-v-card
       :refname: vCard
-      :type: (string)
+      :type: (:ref:`address^books.^v^card^string`)
       :annotation: -- [Added in TB 128]
 
    .. _address^books.contacts.^contact^node.parent^id:

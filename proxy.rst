@@ -255,16 +255,6 @@ Fired when proxy data is needed for a request.
          :refname: url
          :type: (string)
 
-      .. _proxy.on^request.details.url^classification:
-
-      .. api-member::
-         :name: ``urlClassification``
-         :refid: proxy-on-request-details-url-classification
-         :refname: urlClassification
-         :type: (:ref:`web^request.^url^classification`)
-
-         Url classification if the request has been classified.
-
       .. _proxy.on^request.details.cookie^store^id:
 
       .. api-member::

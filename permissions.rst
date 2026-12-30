@@ -647,7 +647,7 @@ OptionalPermission
             :name: :value:`messagesModify`
             :refid: permissions-optional-permission-messages-modify
             :refname: messagesModify
-            :annotation: -- [Added in TB 82]
+            :annotation: -- [Added in TB 164]
 
          .. _permissions.^optional^permission.messages^modify^permanent:
 

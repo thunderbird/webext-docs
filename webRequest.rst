@@ -489,21 +489,6 @@ Fired when an authentication failure is received. The listener has three options
 
          The HTTP response headers that were received along with this response.
 
-      .. _web^request.on^auth^required.details.url^classification:
-
-      .. api-member::
-         :name: [``urlClassification``]
-         :refid: web-request-on-auth-required-details-url-classification
-         :refname: urlClassification
-         :type: (:ref:`web^request.^url^classification`, optional)
-         :annotation: -- [Added in TB 74]
-
-         Tracking classification if the request has been classified.
-
-         .. note::
-
-            Classification flags :code:`emailtracking` and :code:`emailtracking_content` added in Thunderbird 104.
-
    .. _web^request.on^auth^required.async^callback:
 
    .. api-member::
@@ -795,21 +780,6 @@ Fired when a server-initiated redirect is about to occur.
 
          The HTTP response headers that were received along with this redirect.
 
-      .. _web^request.on^before^redirect.details.url^classification:
-
-      .. api-member::
-         :name: [``urlClassification``]
-         :refid: web-request-on-before-redirect-details-url-classification
-         :refname: urlClassification
-         :type: (:ref:`web^request.^url^classification`, optional)
-         :annotation: -- [Added in TB 74]
-
-         Tracking classification if the request has been classified.
-
-         .. note::
-
-            Classification flags :code:`emailtracking` and :code:`emailtracking_content` added in Thunderbird 104.
-
 .. api-header::
    :label: Required permissions
 
@@ -1067,21 +1037,6 @@ Fired when a request is about to occur.
 
             If the request method is PUT or POST, and the body is not already parsed in formData, then the unparsed request body elements are contained in this array.
 
-      .. _web^request.on^before^request.details.url^classification:
-
-      .. api-member::
-         :name: [``urlClassification``]
-         :refid: web-request-on-before-request-details-url-classification
-         :refname: urlClassification
-         :type: (:ref:`web^request.^url^classification`, optional)
-         :annotation: -- [Added in TB 74]
-
-         Tracking classification if the request has been classified.
-
-         .. note::
-
-            Classification flags :code:`emailtracking` and :code:`emailtracking_content` added in Thunderbird 104.
-
 .. api-header::
    :label: Expected return value of the listener function
 
@@ -1320,21 +1275,6 @@ Fired before sending an HTTP request, once the request headers are available. Th
 
          The HTTP request headers that are going to be sent out with this request.
 
-      .. _web^request.on^before^send^headers.details.url^classification:
-
-      .. api-member::
-         :name: [``urlClassification``]
-         :refid: web-request-on-before-send-headers-details-url-classification
-         :refname: urlClassification
-         :type: (:ref:`web^request.^url^classification`, optional)
-         :annotation: -- [Added in TB 74]
-
-         Tracking classification if the request has been classified.
-
-         .. note::
-
-            Classification flags :code:`emailtracking` and :code:`emailtracking_content` added in Thunderbird 104.
-
 .. api-header::
    :label: Expected return value of the listener function
 
@@ -1541,21 +1481,6 @@ Fired when a request is completed.
          :refid: web-request-on-completed-details-url
          :refname: url
          :type: (string)
-
-      .. _web^request.on^completed.details.url^classification:
-
-      .. api-member::
-         :name: ``urlClassification``
-         :refid: web-request-on-completed-details-url-classification
-         :refname: urlClassification
-         :type: (:ref:`web^request.^url^classification`)
-         :annotation: -- [Added in TB 74]
-
-         Tracking classification if the request has been classified.
-
-         .. note::
-
-            Classification flags :code:`emailtracking` and :code:`emailtracking_content` added in Thunderbird 104.
 
       .. _web^request.on^completed.details.cookie^store^id:
 
@@ -1875,21 +1800,6 @@ Fired when an error occurs.
 
          The UUID of the parent document owning this frame. This is not set if there is no parent.
 
-      .. _web^request.on^error^occurred.details.url^classification:
-
-      .. api-member::
-         :name: [``urlClassification``]
-         :refid: web-request-on-error-occurred-details-url-classification
-         :refname: urlClassification
-         :type: (:ref:`web^request.^url^classification`, optional)
-         :annotation: -- [Added in TB 74]
-
-         Tracking classification if the request has been classified.
-
-         .. note::
-
-            Classification flags :code:`emailtracking` and :code:`emailtracking_content` added in Thunderbird 104.
-
 .. api-header::
    :label: Required permissions
 
@@ -2139,21 +2049,6 @@ Fired when HTTP response headers of a request have been received.
          :type: (:ref:`web^request.^http^headers`, optional)
 
          The HTTP response headers that have been received with this response.
-
-      .. _web^request.on^headers^received.details.url^classification:
-
-      .. api-member::
-         :name: [``urlClassification``]
-         :refid: web-request-on-headers-received-details-url-classification
-         :refname: urlClassification
-         :type: (:ref:`web^request.^url^classification`, optional)
-         :annotation: -- [Added in TB 74]
-
-         Tracking classification if the request has been classified.
-
-         .. note::
-
-            Classification flags :code:`emailtracking` and :code:`emailtracking_content` added in Thunderbird 104.
 
 .. api-header::
    :label: Expected return value of the listener function
@@ -2428,21 +2323,6 @@ Fired when the first byte of the response body is received. For HTTP requests, t
 
          The HTTP response headers that were received along with this response.
 
-      .. _web^request.on^response^started.details.url^classification:
-
-      .. api-member::
-         :name: [``urlClassification``]
-         :refid: web-request-on-response-started-details-url-classification
-         :refname: urlClassification
-         :type: (:ref:`web^request.^url^classification`, optional)
-         :annotation: -- [Added in TB 74]
-
-         Tracking classification if the request has been classified.
-
-         .. note::
-
-            Classification flags :code:`emailtracking` and :code:`emailtracking_content` added in Thunderbird 104.
-
 .. api-header::
    :label: Required permissions
 
@@ -2664,21 +2544,6 @@ Fired just before a request is going to be sent to the server (modifications of 
          :type: (:ref:`web^request.^http^headers`, optional)
 
          The HTTP request headers that have been sent out with this request.
-
-      .. _web^request.on^send^headers.details.url^classification:
-
-      .. api-member::
-         :name: [``urlClassification``]
-         :refid: web-request-on-send-headers-details-url-classification
-         :refname: urlClassification
-         :type: (:ref:`web^request.^url^classification`, optional)
-         :annotation: -- [Added in TB 74]
-
-         Tracking classification if the request has been classified.
-
-         .. note::
-
-            Classification flags :code:`emailtracking` and :code:`emailtracking_content` added in Thunderbird 104.
 
 .. api-header::
    :label: Required permissions
@@ -3772,178 +3637,6 @@ Contains data uploaded in a URL request.
 
       A string with the file's path and name.
 
-.. _web^request.^url^classification:
-
-UrlClassification
------------------
-
-.. api-section-annotation-hack:: 
-
-.. api-header::
-   :label: object
-
-   .. _web^request.^url^classification.first^party:
-
-   .. api-member::
-      :name: ``firstParty``
-      :refid: web-request-url-classification-first-party
-      :refname: firstParty
-      :type: (:ref:`web^request.^url^classification^party`)
-
-      Classification flags if the request has been classified and it is first party.
-
-   .. _web^request.^url^classification.third^party:
-
-   .. api-member::
-      :name: ``thirdParty``
-      :refid: web-request-url-classification-third-party
-      :refname: thirdParty
-      :type: (:ref:`web^request.^url^classification^party`)
-
-      Classification flags if the request has been classified and it or its window hierarchy is third party.
-
-.. _web^request.^url^classification^flags:
-
-UrlClassificationFlags
-----------------------
-
-.. api-section-annotation-hack:: 
-
-Tracking flags that match our internal tracking classification
-
-.. api-header::
-   :label: `string`
-
-   .. container:: api-member-node
-
-      .. container:: api-member-description-only
-
-         Supported values:
-
-         .. _web^request.^url^classification^flags.antifraud:
-
-         .. api-member::
-            :name: :value:`antifraud`
-            :refid: web-request-url-classification-flags-antifraud
-            :refname: antifraud
-
-         .. _web^request.^url^classification^flags.any_basic_tracking:
-
-         .. api-member::
-            :name: :value:`any_basic_tracking`
-            :refid: web-request-url-classification-flags-any-basic-tracking
-            :refname: any_basic_tracking
-
-         .. _web^request.^url^classification^flags.any_social_tracking:
-
-         .. api-member::
-            :name: :value:`any_social_tracking`
-            :refid: web-request-url-classification-flags-any-social-tracking
-            :refname: any_social_tracking
-
-         .. _web^request.^url^classification^flags.any_strict_tracking:
-
-         .. api-member::
-            :name: :value:`any_strict_tracking`
-            :refid: web-request-url-classification-flags-any-strict-tracking
-            :refname: any_strict_tracking
-
-         .. _web^request.^url^classification^flags.consentmanager:
-
-         .. api-member::
-            :name: :value:`consentmanager`
-            :refid: web-request-url-classification-flags-consentmanager
-            :refname: consentmanager
-
-         .. _web^request.^url^classification^flags.cryptomining:
-
-         .. api-member::
-            :name: :value:`cryptomining`
-            :refid: web-request-url-classification-flags-cryptomining
-            :refname: cryptomining
-
-         .. _web^request.^url^classification^flags.cryptomining_content:
-
-         .. api-member::
-            :name: :value:`cryptomining_content`
-            :refid: web-request-url-classification-flags-cryptomining-content
-            :refname: cryptomining_content
-
-         .. _web^request.^url^classification^flags.emailtracking:
-
-         .. api-member::
-            :name: :value:`emailtracking`
-            :refid: web-request-url-classification-flags-emailtracking
-            :refname: emailtracking
-
-         .. _web^request.^url^classification^flags.emailtracking_content:
-
-         .. api-member::
-            :name: :value:`emailtracking_content`
-            :refid: web-request-url-classification-flags-emailtracking-content
-            :refname: emailtracking_content
-
-         .. _web^request.^url^classification^flags.fingerprinting:
-
-         .. api-member::
-            :name: :value:`fingerprinting`
-            :refid: web-request-url-classification-flags-fingerprinting
-            :refname: fingerprinting
-
-         .. _web^request.^url^classification^flags.fingerprinting_content:
-
-         .. api-member::
-            :name: :value:`fingerprinting_content`
-            :refid: web-request-url-classification-flags-fingerprinting-content
-            :refname: fingerprinting_content
-
-         .. _web^request.^url^classification^flags.tracking:
-
-         .. api-member::
-            :name: :value:`tracking`
-            :refid: web-request-url-classification-flags-tracking
-            :refname: tracking
-
-         .. _web^request.^url^classification^flags.tracking_ad:
-
-         .. api-member::
-            :name: :value:`tracking_ad`
-            :refid: web-request-url-classification-flags-tracking-ad
-            :refname: tracking_ad
-
-         .. _web^request.^url^classification^flags.tracking_analytics:
-
-         .. api-member::
-            :name: :value:`tracking_analytics`
-            :refid: web-request-url-classification-flags-tracking-analytics
-            :refname: tracking_analytics
-
-         .. _web^request.^url^classification^flags.tracking_content:
-
-         .. api-member::
-            :name: :value:`tracking_content`
-            :refid: web-request-url-classification-flags-tracking-content
-            :refname: tracking_content
-
-         .. _web^request.^url^classification^flags.tracking_social:
-
-         .. api-member::
-            :name: :value:`tracking_social`
-            :refid: web-request-url-classification-flags-tracking-social
-            :refname: tracking_social
-
-.. _web^request.^url^classification^party:
-
-UrlClassificationParty
-----------------------
-
-.. api-section-annotation-hack:: 
-
-If the request has been classified this is an array of :ref:`web^request.^url^classification^flags`.
-
-.. api-header::
-   :label: array of :ref:`web^request.^url^classification^flags`
-
 .. rst-class:: api-main-section
 
 Properties
@@ -3957,3 +3650,12 @@ MAX_HANDLER_BEHAVIOR_CHANGED_CALLS_PER_10_MINUTES
 .. api-section-annotation-hack:: -- [Added in TB 45]
 
 The maximum number of times that :code:`handlerBehaviorChanged` can be called per 10 minute sustained interval. :code:`handlerBehaviorChanged` is an expensive function call that shouldn't be called often.
+
+.. _web^request.^url^classification^flags:
+
+UrlClassificationFlags
+----------------------
+
+.. api-section-annotation-hack:: 
+
+Tracking flags that match our internal tracking classification. Only defined when the extensions.webRequest.urlClassification.enabled pref is set.
